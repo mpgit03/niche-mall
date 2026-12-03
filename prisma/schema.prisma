@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Store {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  tagline      String
+  primaryColor String
+  bgColor      String
+  shippingDays Int
+  products     Product[]
+}
+
+model Product {
+  id       String   @id @default(cuid())
+  storeId  String
+  store    Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title    String
+  category String
+  styleTag String
+  priceInr Int
+  fabric   String
+  sizes    String[]
+  inStock  Boolean  @default(true)
+
+  @@index([storeId])
+  @@index([styleTag])
+}
+
+model BazaarBenchmark {
+  id                   String @id @default(cuid())
+  styleTag             String @unique
+  typicalStreetPriceInr Int
+  marketHint           String
+}
